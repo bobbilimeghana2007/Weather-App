@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmospheric Navigation Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="climate-canvas"></canvas>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">Weather ☁️</a>
+            <a href="radar.html">Radar 📊</a>
+            <a href="location.html" class="active">Navigation 📍</a>
+        </div>
+        <div class="climate-picker">
+            <button id="pick-warm" class="picker-btn">☀️</button>
+            <button id="pick-rain" class="picker-btn">🌧️</button>
+            <button id="pick-snow" class="picker-btn">❄️</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="glass-card">
+            <h2>Atmospheric Navigator 📍</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Map target travel coordinates and check safety conditions along the path.</p>
+
+            <div class="input-group">
+                <input type="text" id="start-node" placeholder="Starting Point (e.g., Home)..." value="Home">
+                <input type="text" id="end-node" placeholder="Destination Point...">
+                <button id="route-btn" class="action-btn">Find Path</button>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <span class="info-title">Distance Matrix</span>
+                    <span id="route-dist" class="info-value">--</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-title">Transit Status</span>
+                    <span id="route-status" class="info-value">Ready</span>
+                </div>
+            </div>
+
+            <!-- Mock Interactive Mapping Panel -->
+            <div class="mock-map">
+                <div style="position: absolute; top: 15px; left: 15px; font-size: 0.75rem; color: #94a3b8; font-weight: bold; text-transform: uppercase;">
+                    Path Plotting Sensor
+                </div>
+                
+                <div class="map-track"></div>
+                <div id="active-track" class="map-track-active"></div>
+                
+                <div class="map-node node-start" title="Origin Point"></div>
+                <div class="map-node node-end" title="Destination Point"></div>
+
+                <div style="position: absolute; bottom: 15px; left: 15px; font-size: 0.85rem; color: var(--accent); font-weight: bold;" id="map-lbl-start">
+                    [A] Origin
+                </div>
+                <div style="position: absolute; bottom: 15px; right: 15px; font-size: 0.85rem; color: var(--accent); font-weight: bold;" id="map-lbl-end">
+                    [B] Destination
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/weather-particles.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('route-btn').addEventListener('click', () => {
+            const startVal = document.getElementById('start-node').value.trim() || 'Origin';
+            const endVal = document.getElementById('end-node').value.trim();
+            
+            if (!endVal) {
+                alert('Please enter a destination to route!');
+                return;
+            }
+
+            // Update Labels
+            document.getElementById('map-lbl-start').innerText = `[A] ${startVal}`;
+            document.getElementById('map-lbl-end').innerText = `[B] ${endVal}`;
+
+            // Calculate Mock Calculations
+            const mockDistance = (Math.random() * 45 + 5).toFixed(1);
+            document.getElementById('route-dist').innerText = `${mockDistance} km`;
+            
+            const currentClimateOverride = localStorage.getItem('climate_mode_override') || 'warm';
+            const statusEl = document.getElementById('route-status');
+
+            if (currentClimateOverride === 'rainy') {
+                statusEl.innerText = "⚠️ Watch for Rain";
+                statusEl.style.color = "#f59e0b";
+            } else if (currentClimateOverride === 'snowy') {
+                statusEl.innerText = "❄️ Slower Speeds Expected";
+                statusEl.style.color = "#38bdf8";
+            } else {
+                statusEl.innerText = "✓ Clear & Fast Route";
+                statusEl.style.color = "#4ade80";
+            }
+
+            // Animate map trace vector line
+            const tracker = document.getElementById('active-track');
+            tracker.style.width = '0%';
+            setTimeout(() => {
+                tracker.style.width = '80%';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

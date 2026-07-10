@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Intelligence Radar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="climate-canvas"></canvas>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">Weather ☁️</a>
+            <a href="radar.html" class="active">Radar 📊</a>
+            <a href="location.html">Navigation 📍</a>
+        </div>
+        <div class="climate-picker">
+            <button id="pick-warm" class="picker-btn">☀️</button>
+            <button id="pick-rain" class="picker-btn">🌧️</button>
+            <button id="pick-snow" class="picker-btn">❄️</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="glass-card">
+            <h2>Environmental Metrics 📊</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Real-time air quality indicators and barometric analytics.</p>
+
+            <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="info-box" style="padding: 1.5rem;">
+                    <span class="info-title">Air Quality Index (AQI)</span>
+                    <span style="font-size: 2.5rem; font-weight: 800; color: var(--accent); margin: 0.5rem 0; display: block;">42</span>
+                    <span style="font-size: 0.8rem; color: #4ade80; font-weight: bold;">✓ Optimal Air Quality</span>
+                </div>
+                <div class="info-box" style="padding: 1.5rem;">
+                    <span class="info-title">Atmospheric Pressure</span>
+                    <span style="font-size: 2.5rem; font-weight: 800; color: var(--accent); margin: 0.5rem 0; display: block;">1012</span>
+                    <span style="font-size: 0.8rem; color: var(--text-secondary);">hPa (Stable Grid)</span>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 1.5rem; text-align: left; background: rgba(255,255,255,0.01);">
+                <span class="info-title" style="color: var(--accent);">Active Safety Advisory</span>
+                <p style="font-size: 0.95rem; line-height: 1.5; margin-top: 0.5rem; color: var(--text-secondary);">No immediate weather emergencies recorded. Excellent clarity for outdoor activities and travel navigation.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/weather-particles.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
